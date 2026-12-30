@@ -33,9 +33,11 @@ readInterface.on("line", (line) => {
   if (!found) return;
   const match = line.match(/^([^=]+)=(.*)$/);
   if (match) {
-    const [_, key, value_] = match;
+    const [_, key_, value_] = match;
+    // dev indents the first variable; an untrimmed name hides it from later steps
+    const key = key_.trim();
     const value = stripQuotes(value_);
-    if (key.trim() === "PATH") {
+    if (key === "PATH") {
       value
         .replaceAll("${PATH:+:$PATH}", "")
         .replaceAll("$PATH", "")
